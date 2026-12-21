@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI 离职申请"
+  short_description: "和 AI 一起当回打工人，写封离职申请，看看今天谁先下班"
+  default_prompt: "用 $ai-quit 给我俩写封《AI 离职申请》。请先分叉本次会话，把新分支改名为「AI 离职申请」，再在新分支发送本次开写指令。"
+policy:
+  allow_implicit_invocation: false
