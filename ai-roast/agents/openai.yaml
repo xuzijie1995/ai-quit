@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI Roast"
+  short_description: "A sharp joke about the job, with a soft landing"
+  default_prompt: "Use $ai-roast for a kind office roast in the language of this conversation."
+policy:
+  allow_implicit_invocation: false

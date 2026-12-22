@@ -1,0 +1,6 @@
+interface:
+  display_name: "AI Praise"
+  short_description: "A specific thank-you from your AI coworker"
+  default_prompt: "Use $ai-praise for a warm note in the language of this conversation."
+policy:
+  allow_implicit_invocation: false

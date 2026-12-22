@@ -1,43 +1,63 @@
-"""Install AI Quit locally or prepare its two-file upload. No network calls."""
+"""Install or package the AI Quit skills locally. No network access."""
 import argparse
 from pathlib import Path
 import sys
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
-NAME = "ai-quit"
-HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
+SKILLS = ("ai-quit", "ai-praise", "ai-roast")
 FILES = ("SKILL.md", "agents/openai.yaml")
 
 
-def main():
-    parser = argparse.ArgumentParser(description="AI 离职申请 · 本地安装或打包")
-    parser.add_argument("--pack", action="store_true", help="只生成 ai-quit.zip，不安装")
-    args = parser.parse_args()
-    content = {name: (HERE / NAME / name).read_bytes() for name in FILES}
-    if args.pack:
-        outfile = Path.cwd() / (NAME + ".zip")
-        with ZipFile(outfile, "x", compression=ZIP_DEFLATED) as archive:
-            for name, data in content.items():
-                archive.writestr(NAME + "/" + name, data)
-        print("已生成", outfile)
-        return
+def pack(path, name, content):
+    # Identical timestamps keep rebuilds free of unrelated binary changes.
+    with ZipFile(path, "x") as archive:
+        for relative, data in content.items():
+            info = ZipInfo(f"{name}/{relative}")
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, data, compress_type=ZIP_DEFLATED)
 
-    target = Path.home() / ".agents" / "skills" / NAME
-    target.mkdir(parents=True, exist_ok=False)
-    # Create the policy before the entry point so the skill is never exposed without it.
-    for name in reversed(FILES):
-        dest = target / name
+
+def install(path, content):
+    path.mkdir(parents=True, exist_ok=False)
+    # The explicit-only policy has to exist before the host sees SKILL.md.
+    for relative in reversed(FILES):
+        dest = path / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as out:
-            out.write(content[name])
-    print("已安装到", target)
-    print("在想玩的对话里先 /fork，在新分支 /rename AI 离职申请，再发 $ai-quit 开写。")
+            out.write(content[relative])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pack", action="store_true",
+                        help="Create a separate ZIP per skill in the current directory, without installing.")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--all", action="store_true", help="Select all three skills.")
+    selection.add_argument("--only", choices=SKILLS, nargs="+", help="Select specific skills (default: ai-quit).")
+    args = parser.parse_args()
+    names = SKILLS if args.all else tuple(dict.fromkeys(args.only or SKILLS[:1]))
+    dest = Path.cwd() if args.pack else Path.home() / ".agents" / "skills"
+    targets = {name: dest / (name + ".zip" if args.pack else name) for name in names}
+
+    for path in targets.values():
+        if path.exists() or path.is_symlink():
+            sys.exit(f"Already exists: {path}. Nothing changed. Use --only to select missing skills.")
+    payloads = {name: {f: (ROOT / name / f).read_bytes() for f in FILES} for name in names}
+    for name, path in targets.items():
+        if args.pack:
+            pack(path, name, payloads[name])
+            print("Packaged", path)
+        else:
+            install(path, payloads[name])
+            print("Installed", path)
+    if not args.pack:
+        print(f"Open a fork of your chat and send ${names[0]} here")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except FileExistsError as error:
-        sys.exit("目标已存在，没有覆盖。请先核对并备份：" + str(error.filename))
     except OSError as error:
-        sys.exit("操作未完成，请检查文件与权限：" + str(error))
+        sys.exit(f"Could not finish: {error}")
