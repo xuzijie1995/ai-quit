@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="$lang">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#231f25;--spot:#ff6897;margin:0;background:#ff96b3;color:var(--ink);font:18px/1.6 "Courier New","PingFang SC","Hiragino Sans",monospace;padding:4vw 0}
+article{margin:auto;width:min(590px,94%);background:#fffdf2;overflow-wrap:anywhere;overflow:clip;box-shadow:8px 9px 0 #221624}
+article:after,article:before{content:"";display:block;height:12px;background:linear-gradient(135deg,var(--ink) 25%,transparent 26%) 0 0/22px 22px,linear-gradient(225deg,var(--ink) 25%,transparent 26%) 0 0/22px 22px}
+article:after{transform:rotate(180deg)}
+header,section,footer{margin:0 7%}
+header,footer,header span,.total{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{font-weight:700;font-size:.85em;padding:4% 0}
+header{border-bottom:3px solid}
+header span{gap:6px}b{white-space:nowrap;background:var(--ink);color:#fffdf2;padding:3px 7px;font-size:17px;letter-spacing:-.02em}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{padding-top:5%;font-size:clamp(28px,5.4vw,42px);line-height:1.2;font-weight:950;letter-spacing:-.03em;text-wrap:balance}
+.till{display:block;width:100%}
+.total{border-top:2px dashed;border-bottom:2px dashed;padding:4% 0;margin:5% 0}
+h2{font-size:1.12em;line-height:1.38}
+strong{flex-shrink:0;max-width:46%;background:var(--spot);transform:rotate(-3deg);line-height:1.3;font-size:1.3em;padding:5px 10px}
+.refund{font-weight:700}
+footer span{max-width:65%}
+.barcode{width:32%;height:43px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 6px,var(--ink) 6px 8px,transparent 8px 9px,var(--ink) 9px 15px,transparent 15px 18px,var(--ink) 18px 19px,transparent 19px 21px)}
+@media(max-width:540px){body{font-size:16px;padding:4vw 0}article{width:92%;box-shadow:4px 5px 0 #221624}header,footer{font-size:.8em}b{font-size:15px}.total{gap:7px}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .slip{animation:feed 1.1s .2s steps(7,end) backwards}
+ .eyes{transform-origin:300px 97px;animation:blink .19s 1.45s 2 alternate}
+ strong{animation:slash .27s 1.93s ease-out backwards}
+}
+@keyframes feed{from{transform:translateY(95px)}}
+@keyframes blink{to{transform:scaleY(.05)}}
+@keyframes slash{from{opacity:0;transform:translateX(25px) rotate(-7deg)}}
+@page{size:A4;margin:12mm}
+@media print{body{padding:0;background:white;font-size:12pt}article{box-shadow:none;print-color-adjust:exact}h1{font-size:25pt}footer,.total{break-inside:avoid}}
+</style>
+<article>
+<header><b>AI Roast</b><span>$ornament$title</span></header>
+<section><h1>$headline</h1></section>
+<svg class="till" viewBox="0 0 600 232" role="img" aria-label="$scene" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <clipPath id="slot"><rect width="600" height="114"/></clipPath>
+ <pattern id="dot" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#231f25"/></pattern>
+ <g id="bolts" fill="#ff6897" stroke="#231f25" stroke-width="3" stroke-linejoin="round"><path d="M125 113l-32-56 13 5-3-23 40 46-17-4zM100 153l-40-21 10-2-18-18 54 17-14 3z"/></g>
+</defs>
+<ellipse cx="304" cy="203" rx="215" ry="11" fill="url(#dot)"/>
+<use href="#bolts"/><use href="#bolts" transform="translate(600) scale(-1 1)"/>
+<g stroke="#231f25" stroke-width="5" stroke-linejoin="round">
+ <path fill="#ff6897" d="M173 166V84l25-28h189l26 28v82z"/>
+ <g clip-path="url(#slot)"><g class="slip">
+ <path fill="#fffdf2" d="M235 11l10 9 11-9 11 9 11-9 11 9 11-9 11 9 11-9 11 9 11-9 11 9 10-9v106H235z"/>
+ <path d="M253 39h55m12 0h27m-94 15h36m31 0h27m-94 15h45m22 0h27" stroke-width="4"/></g></g>
+ <rect x="181" y="76" width="238" height="68" rx="12" fill="#ff6897"/>
+ <rect x="210" y="86" width="180" height="47" rx="8" fill="#231f25"/>
+ <g class="eyes" stroke="#fffdf2" stroke-width="8" stroke-linecap="round"><path d="M252 103l21 7-21 7m94-14-21 7 21 7"/></g>
+ <path fill="#fffdf2" d="M177 139h246l33 30v28H144v-28z"/>
+ <path fill="#ff6897" d="M144 169h312v28H144z"/>
+ <path d="M244 181h112m-163-28h29m17 0h29m17 0h29m17 0h29m17 0h29" stroke-width="8"/>
+ <path d="M174 200h30m192 0h30" stroke-width="10"/>
+</g></svg>
+<section><p>$story</p><div class="total"><h2>$decision</h2><strong>$stamp</strong></div><p class="refund">$note</p></section>
+<footer><span>$role</span><div class="barcode" aria-hidden="true"></div></footer>
+</article>
+</html>

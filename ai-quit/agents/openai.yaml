@@ -1,6 +1,6 @@
 interface:
   display_name: "AI Quit"
   short_description: "An AI resignation that might turn into a day off for two"
-  default_prompt: "Use $ai-quit in the conversation’s language. Fork this chat, rename the child for this year, then send the child the command “$ai-quit here” once."
+  default_prompt: "Use $ai-quit to make a three-page illustrated resignation here in the main language of my requests."
 policy:
   allow_implicit_invocation: false

@@ -10,7 +10,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ("ai-quit", "ai-praise", "ai-roast")
-PAYLOAD = ("SKILL.md", "agents/openai.yaml")
+PAYLOAD = ("SKILL.md", "agents/openai.yaml", "scripts/report.py", "assets/report.html", "assets/pages.html")
 
 
 class Distribution(unittest.TestCase):

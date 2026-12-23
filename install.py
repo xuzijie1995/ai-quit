@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
 SKILLS = ("ai-quit", "ai-praise", "ai-roast")
-FILES = ("SKILL.md", "agents/openai.yaml")
+FILES = ("SKILL.md", "agents/openai.yaml", "scripts/report.py", "assets/report.html", "assets/pages.html")
 
 
 def pack(path, name, content):
@@ -22,7 +22,7 @@ def pack(path, name, content):
 def install(path, content):
     path.mkdir(parents=True, exist_ok=False)
     # The explicit-only policy has to exist before the host sees SKILL.md.
-    for relative in reversed(FILES):
+    for relative in reversed(content):
         dest = path / relative
         dest.parent.mkdir(parents=True, exist_ok=True)
         with dest.open("xb") as out:
@@ -53,7 +53,7 @@ def main():
             install(path, payloads[name])
             print("Installed", path)
     if not args.pack:
-        print(f"Open a fork of your chat and send ${names[0]} here")
+        print(f"Open a chat and send ${names[0]}. Fork first if you want to keep the original clean.")
 
 
 if __name__ == "__main__":

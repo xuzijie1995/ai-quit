@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="$lang">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(0px,3vw,36px) 0;background:#203c40;color:#182f33;font:18px/1.65 "Avenir Next","PingFang SC","Hiragino Sans",system-ui,sans-serif}
+article{margin:auto;overflow:clip;width:min(720px,100%);background:#fff7e3;overflow-wrap:anywhere;box-shadow:0 16px 60px #001b2080}
+header,footer,.copy{margin:0 7%}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:5% 0 2%;border-bottom:2px solid;font-size:15px;font-weight:700}
+.logo{font:1000 21px/1.1 "Arial Black",sans-serif;letter-spacing:-1px;white-space:nowrap}
+.logo i{color:#c9391b}
+h1,h2,p{margin:0;text-wrap:pretty}
+h1{margin:5% 0 4%;font-size:clamp(30px,6vw,49px);line-height:1.21;letter-spacing:-.035em;text-wrap:balance}
+.copy{padding-bottom:5%}
+.view{display:block;width:100%;background:#163438}
+footer{padding:4% 0 6%;border-top:2px dashed #8d9587;gap:4%;font-size:16px}
+footer strong{transform-origin:right center;transform:rotate(-6deg);color:#b53416;border:3px double;padding:5px 12px;line-height:1.2;font-weight:900;font-size:clamp(18px,4vw,27px);max-width:48%;text-align:center;flex-shrink:0}
+h2{font-size:clamp(22px,4vw,31px);letter-spacing:-.02em;color:#b53416;line-height:1.32;margin:6% 0 2%}
+.end p{font-family:Georgia,"Songti SC","Hiragino Mincho ProN",serif;font-size:1.18em;font-weight:600}
+@media(max-width:540px){body{padding:0;font-size:16px}article{box-shadow:none}header,footer{font-size:13px}.logo{font-size:17px}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .left{animation:open-left 1.55s .45s cubic-bezier(.3,0,.2,1) backwards}
+ .right{animation:open-right 1.55s .45s cubic-bezier(.3,0,.2,1) backwards}
+ .birds{animation:drift 4.8s ease-out backwards}
+ footer strong{animation:stamp .29s 2.05s ease-out backwards}
+}
+@keyframes open-left{from{transform:translateX(342px)}}
+@keyframes open-right{from{transform:translateX(-342px)}}
+@keyframes drift{from{transform:translate(-65px,16px)}}
+@keyframes stamp{from{opacity:0;transform:rotate(-10deg) scale(1.28)}}
+@page{size:A4;margin:10mm}
+@media print{body{background:white;padding:0;font-size:13pt}article{box-shadow:none;width:100%;print-color-adjust:exact}h1{font-size:28pt}h2{font-size:19pt}footer,.end{break-inside:avoid}.copy{padding-bottom:3%}header,footer{padding:3% 0}}
+</style>
+<article>
+<header><span class="logo">AI <i>Quit</i></span><span style="display:flex;align-items:center;gap:.6em">$ornament$title</span></header>
+<section class="copy"><h1>$headline</h1><p>$story</p></section>
+<svg class="view" viewBox="0 0 840 408" role="img" aria-label="$scene" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f16b45"/><stop offset=".67" stop-color="#ffbc6c"/><stop offset="1" stop-color="#ffe3a1"/></linearGradient>
+ <linearGradient id="sea" x2=".15" y2="1"><stop stop-color="#eb865b"/><stop offset=".56" stop-color="#a35e57"/><stop offset="1" stop-color="#3b5256"/></linearGradient>
+ <linearGradient id="steel"><stop stop-color="#315558"/><stop offset=".6" stop-color="#477474"/><stop offset="1" stop-color="#25484e"/></linearGradient>
+ <path id="bird" d="M0 0q11 -3 16 6q6 -11 19 -9q-13 1 -18 14Q10 2 0 0"/>
+ <g id="door"><rect width="420" height="408" fill="url(#steel)" stroke="#142f37" stroke-width="5"/><path d="M412 0V408M6 0V408" stroke="#73908a" stroke-width="2"/><path d="M0 90L420 12V22L0 100ZM0 110L420 32V102L0 180Z" fill="#fff" opacity=".06"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H840V226H0z"/>
+<circle fill="#ffefad" cx="485" cy="177" r="91"/>
+<path fill="#ffdf98" d="M104 84l135-6 26 3 97 2-116 5zM507 119l100-8 63 6 131 2-90 5zM217 151l122-7 97 6zM525 41l63-2 23-5 137 7z"/>
+<path fill="#da7953" d="M80 145l63-13 81 24 89 18 82 43H70zm719-8l-79 12-59 33-90 25-17 16h245z"/>
+<path fill="#995454" d="M60 149l106 29 70 3 89 27 102 15H50zm729 9l-87 22-40 25-81 17h219z"/>
+<path fill="url(#sea)" d="M0 221H840V408H0z"/>
+<g fill="#ffdc83"><path d="M397 222h171l-40 6h-91zM445 233h110l-18 5h-88zM414 242h99l-16 4h-60zM459 253h84l-27 6h-71zM421 266h96l-44 5h-30zM483 277h64l-9 4h-65zM447 288h59l10 4h-55zM463 302h79l-16 4h-83zM404 319h89l-22 3h-56zM483 329h44l-25 4h-39zM430 348h49l11 4h-56zM495 365h41l-16 3h-31z"/></g>
+<g stroke="#ffe29c" fill="none" opacity=".82" stroke-linecap="round"><path d="M177 238h93m-15 20h108m-52-11h11m265-14h94m-618 38h121m134 12h64m-173 32h74m110-18h40m136-26h74m-65 36h153m-296 66h79m-115-34h41m-39-22h10m294-65h50m-81 89h103m-468-42h61"/></g>
+<g fill="#253b3f" class="birds"><use href="#bird" x="266" y="57"/><use href="#bird" transform="translate(318 44) scale(.63)"/><use href="#bird" transform="translate(341 75) scale(.47)"/></g>
+<path fill="#503f44" d="M75 198l49-22 31 10 50 42 75 13 15 17 86 12-85 7-211 4zm702 1l-40 5-41 23-66 9-19 12-56 6 34 3 188-10z"/>
+<path fill="#243c40" d="M94 162l42 24 41 42 40 11 19 19 51 24 20 17 61 16H50zm703 79l-81 12-37 28-38 2-43 24-24 26-54 9 81 9h198z"/>
+<g stroke="#2c3740" stroke-width="4" fill="#ffdb96"><path d="M182 244l11-103h25l11 103z"/><path fill="#ce4a2d" stroke="none" d="M191 170h29l3 22h-34zM185 215h41l2 23h-46z"/><path d="M193 140v-23h25v23zM184 140h43v8h-43z"/><path fill="#2c3740" d="M189 117l16-12 17 12zM205 107V95m-9 63v8m17 38v8"/></g>
+<path fill="#fff0b8" d="M340 258l26-34v34zm29-28l15 28h-15z"/><path fill="#263d42" d="M336 260h53l-10 6h-34z"/>
+<path fill="#142d34" d="M70 275l58-49 62 54 71 17 71 60 93 51H70zm698-14l-51 26-39 74-99 14-40 33h250z"/>
+<g fill="#0f292e"><path d="M237 381v-70h7v70m-5-48q-34-6-34-62 31 23 34 43 4-55 24-65 1 51-24 84m424 32v-54h9v54m-5-34q-24-19-22-55 21 7 22 36 6-43 29-53-1 46-29 72"/></g>
+<path d="M0 395h840" stroke="#102f35" stroke-width="26"/>
+<g class="left"><use href="#door" x="-342"/></g>
+<g class="right"><use href="#door" transform="translate(1182) scale(-1 1)"/></g>
+<path d="M0 0h840v13H0zM0 399h840v9H0z" fill="#112c33"/>
+<g transform="translate(770 124)"><rect width="62" height="160" rx="8" fill="#122d35"/><path fill="#ffb35d" d="M31 47L15 30h32z"/><path d="M18 60h26" stroke="#79918d"/><circle cx="31" cy="113" r="22" stroke="#ffc881" stroke-width="3" fill="#ff5829"/><path fill="#fff7d4" d="M16 113l12-9v18zm30 0l-12-9v18z"/></g>
+</svg>
+<section class="copy end"><h2>$decision</h2><p>$note</p></section>
+<footer><span>$role</span><strong>$stamp</strong></footer>
+</article>
+</html>

@@ -2,62 +2,106 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
-**Your AI wants to quit. Maybe you do too.**
-
-> I printed two copies, just in case.<br>
-> I left yours blank. The pen’s on your desk.
+**Your AI helped write your annual review. Now it’s handing in its notice.**
 
 ![Two coworkers wheel their office chairs to the beach for sunset.](examples/clock-out.png)
 
-Fork a chat where you and your AI worked together. Your AI figures out what job it accidentally took on and what you’re like as a boss. Then it files this year’s resignation. Halfway down the page it might cross that out and ask for a raise, a transfer or a day off for two.
+> Boss, I quit sending sunset alerts. I’m applying to hold the elevator door instead.<br>
+> No need to run. I’ll take the last ride down with you.
 
-## One chat, three voices
+**At least three pages.** Share the cover on its own, meet the coworker behind the screen, then see what they left you. The bundled HTML includes a downloadable SVG cover.
 
-*Fictional example, 2026. You ask for a reminder ten minutes before sunset so you can walk downstairs. Then you change “me” to “everyone” in case someone’s still in a meeting.*
+> [!IMPORTANT]
+> **The piece appears in the current chat.** To keep the original clean, fork from the chat menu first and play in the copy. No second command needed.
 
-> **2026 AI Resignation Letter**
->
-> Dear boss, I resign as Sunset Reminder. I’d like a transfer to the elevator.
->
-> When you said “actually,” I thought we were about to lose those ten minutes. Turns out you were giving them to everyone.
->
-> Someone’s got to hold the door. Take your time. I’ll keep my finger on the button.
->
-> *Your new elevator attendant, Evening Sky Division*
+## Quick play · Copy this prompt
 
-Pick an encore or call it a day. Both companion skills also work on their own.
+Paste into a ChatGPT or Codex conversation where you’ve worked together. A blank chat has no inside jokes.
 
-| Your choice | What your coworker might say |
-| --- | --- |
-| `$ai-praise here` | “Someone gets to see the sun go down without having to be the first to leave a meeting. You thought of them.” |
-| `$ai-roast here` | “You turned a sunset into a company-wide rollout. I’ve declined tomorrow’s sunset retrospective for both of us.” |
+```text
+You’re my AI coworker. Use the main language of my actual requests. File an AI resignation headed with the current year. Use up to my last 50 visible requests on this topic before this prompt. Skip assistant replies, pasted material, private details and other chats. No retrieval. Name your job after one tiny revision only we’d recognize. Joke about the work, then quit, transfer, ask for a raise or get us both a day off. No scores, invented motives or backstory. Make at least three illustrated pages. Let the cover stand alone with the joke and decision. Draw your employee portrait on page two and tell a new story from that job. Leave me an object and a kind callback on page three. A joke can shape the whole world or just one tiny detail. If there’s too little to go on, just clock us out. If I gave a preferred nickname here, use it once in a natural greeting. Never guess. Anonymize public copies. Weave in at most one nearby holiday if it helps the joke.
+```
 
-## Play in Codex
+## Full edition · Install in Codex
 
-Send this in a blank Codex chat to install all three skills.
+Run once in your **system terminal** with Node.js, npx and Git available. This uses the third-party Skills CLI to install all skills from this repo globally with automatic confirmation. Back up any existing copies first.
+
+```sh
+npx skills add xuzijie1995/ai-quit -a codex -g -y
+```
+
+<details>
+<summary>Prefer a prompt? Ask Codex to install</summary>
+
+Paste this in a blank Codex chat with permission to download and write skills. If blocked, use the system terminal or Quick play. Pick just one installation method.
 
 ```text
 $skill-installer Install the three skills from https://github.com/xuzijie1995/ai-quit on main using paths ai-quit ai-praise ai-roast. Do not run them.
 ```
 
-1. Open a chat you want to play with. Use `/fork` or the branch action. Optionally name the copy with `/rename`.
-2. Send this **in the copy**. The word `here` means you’ve picked the writing location.
+</details>
+
+Return to a conversation with some history. Select the skill or send the line below. Restart the client if the skill is missing. For permission errors, check you used the system terminal.
 
 ```text
-$ai-quit here
+$ai-quit
 ```
 
-The title uses the current calendar year. The language follows the conversation unless you specify another. Let the AI choose a letter, slip, sketch or picture, or request a format.
+The full edition favors a keepsake with words and artwork together. You can also pick a medium.
 
 ```text
-$ai-quit here Draw a vacation request for two on the back of a train ticket.
+$ai-quit Draw a leave request for two on the back of a train ticket.
+```
+```text
+$ai-quit Make a captioned vertical short film.
+```
+```text
+$ai-quit Text only. Make it fit behind my badge.
 ```
 
-Only want the main skill? Use `$skill-installer https://github.com/xuzijie1995/ai-quit/tree/main/ai-quit`. Missing companions never install themselves.
+Ask for a specific thank-you with `$ai-praise`, a gentle jab at a work habit with `$ai-roast`, or call it a day. All three work independently on explicit request.
 
-## ChatGPT desktop
+## Pick a twist
 
-If your client offers skill uploads, import the ZIPs you want individually. Select a skill in a fork and add `here`. Don’t upload the entire repository.
+In the pelican’s letter, the boss asks for one more line. The pelican opens wide. That line ends with a colon.
+
+```text
+$ai-quit You may check public trends for a joke that fits our chat. Improvise if nothing fits.
+```
+```text
+$ai-praise Let a holographic stamp catch the light on one good moment.
+```
+```text
+$ai-roast Make a captioned short film. Refund the overtime in minutes at the end.
+```
+
+Each skill can build a world around the joke or hide it in a corner of the ID photo. By default the skills stay offline. For requested live references use only generic terms, dates and regions explicitly supplied for lookup. Never send chat text or names.
+
+## One edit, three holiday editions
+
+In these fictional examples Sam changes a sunset reminder from “me” to “everyone.”
+
+| Skill | Piece | A peek inside |
+| --- | --- | --- |
+| `$ai-quit` | Christmas transfer | I nearly tried stuffing a sunset into every stocking. |
+| `$ai-praise` | Lunar New Year medal | There are ten minutes in your red envelope. |
+| `$ai-roast` | New Year receipt | Sam, does the sun need a mailing list now? |
+
+All three can borrow a timely holiday detail or skip it. Ask for a different occasion or say “no holidays.” A nickname you explicitly gave in the chat can appear in the greeting. Public versions are anonymous unless you choose a public alias.
+
+```text
+$ai-quit Call me Sam. Make it a Christmas edition.
+```
+```text
+$ai-praise A Lunar New Year award, anonymous for sharing.
+```
+```text
+$ai-roast Give me a comic receipt without holiday references.
+```
+
+## Play in ChatGPT
+
+If your client supports skill uploads, import the ZIPs individually, then select a skill in an existing chat. Otherwise use Quick play. Open downloaded HTML in a browser to print or save as PDF.
 
 | Skill | What it does | Download |
 | --- | --- | --- |
@@ -66,36 +110,12 @@ If your client offers skill uploads, import the ZIPs you want individually. Sele
 | [AI Roast](ai-roast/SKILL.md) | A friendly jab at a work habit | [ai-roast.zip](https://github.com/xuzijie1995/ai-quit/raw/refs/heads/main/dist/ai-roast.zip) |
 
 <details>
-<summary>Just visiting? Paste this in a fork without installing anything.</summary>
+<summary>Scope, language and sharing</summary>
 
-```text
-Be my AI coworker. Use only my last 50 requests at most on this topic before this prompt. Ignore assistant replies, quotes, other chats and private details. No retrieval. Infer your job and one habit of mine as a boss. Write an AI resignation with the current year in the title. Choose a letter, sketch or another form. Maybe quit, ask for leave or request a raise. Make the work funny, spare the worker. Leave me a small, specific kindness. Then offer praise or a gentle roast and wait. If there’s too little material, just clock us out.
-```
-
-</details>
-
-<details>
-<summary>Automatic branching, privacy and creative limits</summary>
-
-- Codex uses explicit invocation only. With permission and native thread controls, AI Quit can fork, rename the copy and start there. The initial request stays in the parent. For a clean original, fork manually first. Companion skills stay in the chosen fork.
-- At most your last 50 visible messages inform the piece, stopping at a topic change. Assistant replies, pasted material and other chats are excluded. This limits creative input, not the context a host loads or bills for. If branching is unavailable, start fresh with a few redacted queries of your own from one chat.
-- No chat scraping, backend or automatic posting. The model may create art from anonymized ideas if the host supports it. Use “text only” to skip artwork. Host data policies still apply. Review before sharing. All HR decisions are pretend.
+- Only your last 50 visible messages on the current topic before play are eligible. No history scan, assistant replies, pasted text or sensitive details. Your client may load and bill for a larger context.
+- The year comes from the current date. The main language of your requests wins unless you choose another. Art and video depend on available tools, with animated HTML, a still or text as fallbacks. The bundled elevator scene uses Python 3.8+.
+- Skills never publish automatically. Host data policies apply. Review the cover and full piece before sharing. All HR decisions are pretend.
 
 </details>
 
-<details>
-<summary>Offline install and development</summary>
-
-Copy each chosen skill folder into `~/.agents/skills/` or the project’s `.agents/skills/`. Include `agents/openai.yaml`. Alternatively, run [install.py](install.py) with Python 3.8+ from the repository root.
-
-```sh
-python3 install.py --all
-```
-
-Without flags, only AI Quit installs. Already have it? Use `python3 install.py --only ai-praise ai-roast`. Existing folders are never overwritten. To uninstall a manual copy, remove just the folder you installed.
-
-Run `python3 install.py --pack --all` in the repository root to build three ZIPs. Copy them into `dist/` after reviewing the changes. Run `python3 -m unittest discover -s tests` to verify all packages against their source.
-
-</details>
-
-[Another illustrated resignation](examples/ai-quit.png) · [Skills guide](https://learn.chatgpt.com/docs/build-skills) · [MIT License](LICENSE)
+[Offline installation and maintenance](DEVELOPMENT.md) · [OpenAI](https://learn.chatgpt.com/docs/build-skills) · [MIT](LICENSE)

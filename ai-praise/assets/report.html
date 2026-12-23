@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="$lang">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>$title</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#102550;color:#152d5e;font:18px/1.65 "Avenir Next","PingFang SC","Hiragino Sans",system-ui,sans-serif;padding:3vw 0}
+article{width:min(690px,100%);margin:auto;background:#fff9eb;border:9px solid #ffe2a4;outline:2px solid #bf8636;outline-offset:-16px;text-align:center;overflow-wrap:anywhere;overflow:clip}
+header,footer,.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header,footer{margin:0 8%;font-size:15px;font-weight:700}
+header{padding:6% 0 2%;border-bottom:1px solid #c99955}
+b{font-family:Georgia,serif;font-style:italic;font-size:21px;white-space:nowrap}
+.heading{justify-content:center}
+.insignia{display:block;width:100%}
+h1,h2,p{margin:0 auto;text-wrap:balance;line-height:1.25}
+h1,h2,.thanks{font-family:Georgia,"Songti SC","Hiragino Mincho ProN",serif}
+h1{width:85%;font-size:clamp(28px,5.3vw,44px);letter-spacing:-.02em;margin-bottom:3%}
+p{width:78%;line-height:1.65}
+h2{width:86%;font-size:clamp(22px,4vw,33px);color:#8b4a12;margin:4% auto 2%}
+.thanks{font-size:1.12em;font-weight:600}
+footer{border-top:1px solid #c99955;padding:4% 0 7%;margin-top:6%;text-align:start}
+strong{padding:5px 14px;border:1px solid #a66b22;border-radius:50%;transform:rotate(-6deg);color:#8b4a12;text-align:center;max-width:48%;flex-shrink:0}
+@media(max-width:540px){body{padding:0;font-size:16px}article{border-width:5px;outline-offset:-10px;outline-width:1px}header,footer{font-size:13px}b{font-size:17px}p{width:83%;text-wrap:pretty}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .tails{transform-origin:360px 136px;animation:unroll .63s .38s ease-out backwards}
+ .medal{transform-origin:360px 136px;animation:award .57s cubic-bezier(.2,.7,.25,1) backwards}
+ .spark{animation:light .88s .74s ease backwards}
+}
+@keyframes unroll{from{transform:scale(.15,.65)}}
+@keyframes award{from{transform:rotate(-27deg) scale(.6);opacity:.1}}
+@keyframes light{from{opacity:0;transform:translateY(11px)}}
+@page{size:A4;margin:12mm}
+@media print{body{padding:0;background:white;font-size:12pt}article{print-color-adjust:exact}h1{font-size:25pt}h2{font-size:18pt}footer{break-inside:avoid}}
+</style>
+<article>
+<header><b>AI Praise</b><span class="heading">$ornament$title</span></header>
+<svg class="insignia" viewBox="0 0 720 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="$scene">
+<defs>
+ <linearGradient id="gold" x2="0.4" y2="1"><stop stop-color="#ffeea3"/><stop offset=".65" stop-color="#fac25c"/><stop offset="1" stop-color="#de8e30"/></linearGradient>
+ <path id="star" d="M0-18Q2-2 14 0Q2 2 0 18Q-2 2-14 0Q-2-2 0-18" fill="#d19027"/>
+ <g id="tail"><path d="M303 130Q218 160 99 134l31 44-38 35q138 14 218-20" fill="#174889"/><path d="M105 203q100 16 192-14M114 147q90 18 178-6" fill="none" stroke="#6896ce" stroke-width="3"/><path d="M291 168q-9 39-73 81l47-1 16 28 60-91" fill="#123362"/></g>
+ <g id="sprig" fill="#316c68"><path d="M242 136Q165 127 149 55" fill="none" stroke="#316c68" stroke-width="4"/><path d="M165 94Q120 85 116 63Q149 64 165 94M188 118Q143 116 139 98Q170 94 188 118M163 89Q183 54 166 45Q149 77 163 89M188 112Q209 72 190 65Q175 95 188 112M218 130Q226 92 207 90Q201 113 218 130M154 69Q119 45 133 28Q151 34 154 69"/></g>
+ <path id="petal" fill="#245ca4" stroke="#153b77" stroke-width="1.6" d="M349 43l11-19 13 19 1 28-27 1z"/>
+ <g id="quarter"><use href="#petal"/><use href="#petal" transform="rotate(15 360 136)"/><use href="#petal" transform="rotate(30 360 136)"/><use href="#petal" transform="rotate(45 360 136)"/><use href="#petal" transform="rotate(60 360 136)"/><use href="#petal" transform="rotate(75 360 136)"/></g>
+</defs>
+<g class="tails"><use href="#tail"/><use href="#tail" transform="translate(720) scale(-1 1)"/></g>
+<g class="spark">
+ <use href="#sprig"/><use href="#sprig" transform="translate(720) scale(-1 1)"/>
+ <use href="#star" x="234" y="60"/><use href="#star" x="488" y="63"/><use href="#star" x="68" y="126"/><use href="#star" x="651" y="139"/>
+ <path d="M179 181h56m251 0h56" stroke="#fff9eb" stroke-width="3"/>
+</g>
+<g class="medal">
+ <use href="#quarter"/><use href="#quarter" transform="rotate(90 360 136)"/><use href="#quarter" transform="rotate(180 360 136)"/><use href="#quarter" transform="rotate(270 360 136)"/>
+ <circle cx="360" cy="136" r="90" fill="#102f65"/>
+ <circle cx="360" cy="136" r="81" fill="url(#gold)" stroke="#fff0ad" stroke-width="4"/>
+ <circle cx="360" cy="136" r="69" fill="none" stroke="#ad5b1e" stroke-width="2" stroke-dasharray="3 6"/>
+ <path d="M360 180C340 164 307 144 313 119Q324 88 360 112Q396 88 407 119C413 144 380 164 360 180" fill="#9b4a1b"/>
+ <path d="M360 171C340 155 307 135 313 110Q324 79 360 103Q396 79 407 110C413 135 380 155 360 171" fill="#fff1ac" stroke="#ce7826" stroke-width="3"/>
+ <path d="M340 128l15 14 26-30" stroke="#123767" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g></svg>
+<h1>$headline</h1>
+<p>$story</p>
+<h2>$decision</h2>
+<p class="thanks">$note</p>
+<footer><span>$role</span><strong>$stamp</strong></footer>
+</article>
+</html>

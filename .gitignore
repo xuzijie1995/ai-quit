@@ -4,3 +4,6 @@ __pycache__/
 /ai-quit.zip
 /ai-praise.zip
 /ai-roast.zip
+
+# Keep promotional builds out of skill releases.
+/site/

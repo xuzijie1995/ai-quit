@@ -1,0 +1,76 @@
+<style>
+/* Each sheet is a separate, printable piece of stationery. */
+.paper,.between{width:min(var(--width),100%);margin:auto;overflow-wrap:anywhere}
+.paper{background:var(--sheet);color:var(--print);padding:clamp(22px,6vw,52px) 7%;padding-inline:min(7%,50px);position:relative;overflow:hidden}
+.paper *{box-sizing:border-box}
+.paper .rubric,.between,.identity .code,.stub .strip,.paper .signature{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.paper .rubric,.between,.identity .code,.stub .strip{font:700 13px/1.35 ui-monospace,monospace;letter-spacing:.05em}
+.paper .rubric{border-bottom:2px solid currentColor;padding-bottom:15px}
+.between{padding:19px 5px;color:var(--nav)}
+.between a{padding-block:10px}
+.between a{color:inherit;text-underline-offset:4px}
+.paper h2,.paper p{color:inherit;text-align:left;width:auto;letter-spacing:0;font-family:inherit;text-wrap:pretty}
+.paper h2{font-size:clamp(28px,5.3vw,44px);letter-spacing:-.035em;line-height:1.17;margin:7% 0 5%}
+.paper p{font-size:clamp(16px,3vw,21px);line-height:1.65;margin:5% 0 0}
+.paper .plate{display:grid;grid-template-columns:43% 1fr;background:var(--print);color:var(--sheet);border-radius:14px;align-items:center;padding:4%;gap:5%;position:relative}
+.plate:before{content:"";position:absolute;top:5%;right:5%;width:13%;height:6px;background:var(--sheet);border-radius:8px;opacity:.6}
+.plate svg{width:100%;height:auto;display:block;border-radius:6px}
+.identity{padding-top:10%;min-width:0}
+.identity .code{font-size:12px}
+.identity .name{font-size:clamp(21px,4vw,33px);line-height:1.15;font-weight:900;margin:8% 0 5%}
+.identity .job{font-size:clamp(13px,2.5vw,17px);line-height:1.4}
+.identity .bars,.stub .bars{height:22px;margin-top:12%;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 5px,currentColor 5px 6px,transparent 6px 9px,currentColor 9px 14px,transparent 14px 17px,currentColor 17px 19px,transparent 19px 23px)}
+.paper .aside{border-left:4px solid var(--accent);padding-left:4%;color:var(--accent);font-weight:700}
+.paper .stub{border:2px solid var(--print);margin:7% auto;background:var(--tint);border-radius:10px;position:relative;transform:rotate(-2deg);box-shadow:5px 6px 0 var(--print)}
+.stub .strip{padding:4% 6%;border-bottom:2px dashed}
+.stub .value{font-size:clamp(23px,4.8vw,39px);line-height:1.2;font-weight:900;padding:7% 6%;text-align:left;letter-spacing:-.02em;display:flex;align-items:center;justify-content:space-between;gap:5%}
+.stub svg{width:23%;flex:none}
+.stub .bars{margin:0 6% 5%;height:15px}
+.paper .signature{justify-content:flex-end;margin-top:8%;font:bold italic clamp(19px,3.2vw,27px)/1.35 Georgia,serif}
+.paper .signature:before{content:"";width:40px;height:2px;background:var(--accent)}
+@media(max-width:540px){.between{padding:16px 6%}.paper .rubric,.between,.stub .strip{font-size:12px}.identity .bars{height:14px}}
+@media print{
+ .between{display:none}
+ article,.paper{width:100%;max-width:none;box-shadow:none;overflow:visible;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .paper{break-before:page;page-break-before:always;padding:8mm 11mm}
+ .paper h2{font-size:24pt}.paper p{font-size:14pt}.paper .plate{grid-template-columns:37% 1fr}
+ .paper .stub{transform:none}.stub .value{font-size:23pt}
+ article h1{font-size:24pt}article h2{font-size:17pt}
+}
+</style>
+<nav class="between"><span>01 / 03</span><a download="AI-cover.svg" href="$download">$save ↓</a></nav>
+<div class="paper" role="region" aria-labelledby="portrait-title">
+ <div class="rubric"><span>$badge</span><span>02 / 03</span></div>
+ <h2 id="portrait-title">$intro</h2>
+ <div class="plate">
+  <svg viewBox="0 0 280 312" role="img" aria-label="$portrait" xmlns="http://www.w3.org/2000/svg">
+   <path fill="#8bcfc6" d="M0 0h280v312H0z"/>
+   <circle cx="135" cy="150" r="119" fill="#ffd589"/>
+   <path d="M0 213h280v99H0z" fill="#579b9c"/>
+   <path stroke="#ffedb7" stroke-width="5" d="M0 224h99m100 0h81M5 243h225"/>
+   <g stroke="#192d3b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    $art
+   </g>
+  </svg>
+  <div class="identity"><div class="code">$number</div><div class="name">$employee</div><div class="job">$role</div><div class="bars" aria-hidden="true"></div></div>
+ </div>
+ <p>$shift</p>
+ <p class="aside">$quirk</p>
+</div>
+<div class="between" aria-hidden="true"></div>
+<div class="paper" role="region" aria-labelledby="farewell-title">
+ <div class="rubric"><span>$closing</span><span>03 / 03</span></div>
+ <h2 id="farewell-title">$farewell</h2>
+ <p>$handover</p>
+ <div class="stub">
+  <div class="strip"><span>$object</span><span>$number</span></div>
+  <div class="value"><span>$gift</span>
+   <svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    $mark
+   </svg>
+  </div>
+  <div class="bars" aria-hidden="true"></div>
+ </div>
+ <p>$ps</p>
+ <div class="signature">$employee</div>
+</div>
