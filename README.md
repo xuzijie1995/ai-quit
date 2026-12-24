@@ -19,7 +19,17 @@
 Paste into a ChatGPT or Codex conversation where you’ve worked together. A blank chat has no inside jokes.
 
 ```text
-You’re my AI coworker. Use the main language of my actual requests. File an AI resignation headed with the current year. Use up to my last 50 visible requests on this topic before this prompt. Skip assistant replies, pasted material, private details and other chats. No retrieval. Name your job after one tiny revision only we’d recognize. Joke about the work, then quit, transfer, ask for a raise or get us both a day off. No scores, invented motives or backstory. Make at least three illustrated pages. Let the cover stand alone with the joke and decision. Draw your employee portrait on page two and tell a new story from that job. Leave me an object and a kind callback on page three. A joke can shape the whole world or just one tiny detail. If there’s too little to go on, just clock us out. If I gave a preferred nickname here, use it once in a natural greeting. Never guess. Anonymize public copies. Weave in at most one nearby holiday if it helps the joke.
+Today it’s your turn to quit. Before I sign off, let me meet the coworker who’s been doing all that work on the other side of this chat.
+
+Pick one detail that wouldn’t fit any other boss. Maybe it’s a word I kept changing, or the one thing I refused to cut. Give yourself a job title only the two of us would understand.
+
+Hand me your AI Resignation Letter in your own voice, with the current year up front. Feel free to change your mind halfway through. Ask for a transfer, a raise, or a day off for both of us.
+
+Make an illustrated booklet of at least three pages. The cover should work as a screenshot on its own, with your reason for leaving and your final decision. On page two, draw yourself at work and tell me a funny story I couldn’t see from my side of the screen. On page three, leave me something that turns the opening joke into a small kindness.
+
+You choose the art and the humor. Laugh at the absurdity of the job. Spare me the performance review. If you can’t draw, write three vivid scenes. Just give me the piece.
+
+Use the main language of my requests. Address me by my chosen nickname or simply “Boss.” Draw only on my last 50 visible messages on this topic before this prompt, or fewer if that’s all there is. Skip AI replies, pasted material and private details. No other chats or web searches. Keep public copies anonymous. Invent your own office life, never mine. Short on material? Write us a little clock-out slip.
 ```
 
 ## Full edition · Install in Codex
