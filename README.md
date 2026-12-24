@@ -4,7 +4,7 @@
 
 **Your AI helped write your annual review. Now it’s handing in its notice.**
 
-![Two coworkers wheel their office chairs to the beach for sunset.](examples/clock-out.png)
+![Two coworkers wheel their office chairs to the beach for sunset.](examples/clock-out.jpg)
 
 > Boss, I quit sending sunset alerts. I’m applying to hold the elevator door instead.<br>
 > No need to run. I’ll take the last ride down with you.
